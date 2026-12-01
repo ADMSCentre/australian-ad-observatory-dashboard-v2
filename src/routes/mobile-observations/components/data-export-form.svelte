@@ -18,6 +18,7 @@
 		download
 	} from '$lib/utils/tabulateJson';
 	import AdTable from './ad-table.svelte';
+	import * as Alert from '$lib/components/ui/alert/index.js';
 	import * as Dialog from '$lib/components/ui/dialog/index.js';
 	import { Progress } from '$lib/components/ui/progress/index.js';
 	import { untrack } from 'svelte';
@@ -174,6 +175,17 @@
 		<Dialog.Header>
 			<Dialog.Title>Export data</Dialog.Title>
 		</Dialog.Header>
+		<Alert.Root variant="info">
+			<Alert.Description>
+				This export option will be replaced soon. To use the new process now,
+				<a
+					class="underline"
+					href="https://docs.google.com/document/d/1DOSNUTnO_N2ydwAtx784HuGCiWVee6RGMAOnAJKOIh8/edit?tab=t.2xsiu77bh33i#heading=h.u6d7ijezp7up"
+					target="_blank"
+					rel="noopener noreferrer">follow the export guide</a
+				>.
+			</Alert.Description>
+		</Alert.Root>
 		<div class="flex flex-col gap-4 pt-2">
 			<ExportFieldsSelector {allKeys} bind:selectedKeys disabled={loading} />
 			<span class="text-lg font-semibold tracking-normal">Preview</span>
