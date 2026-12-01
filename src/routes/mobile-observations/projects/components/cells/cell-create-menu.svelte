@@ -35,9 +35,14 @@
 		const newCell: QueryCell = {
 			id: uuid(),
 			type: 'query',
+			hasChanges: true,
 			content: {
 				query: DEFAULT_QUERY,
-				results: []
+				results: [
+					{ id: uuid(), type: 'ads-browser', config: { open: true } },
+					{ id: uuid(), type: 'observer-table', config: { open: true } },
+					{ id: uuid(), type: 'timeline', config: { open: true } }
+				]
 			}
 		};
 		projectManager.insertCell(newCell, index);
